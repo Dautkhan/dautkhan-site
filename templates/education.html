@@ -1,0 +1,22 @@
+    <h1 class="page-title">{{ page.h1 }}</h1>
+
+    <div class="grid grid--2 section">
+      <article class="card">
+        <p class="card__label">{{ page.university_label }}</p>
+        <h2 class="card__title">{{ page.university_name }}</h2>
+        <p>{{ page.major }}</p>
+        <p class="muted">{{ page.study }}</p>
+      </article>
+      <article class="card">
+        <p class="card__label">{{ page.school_label }}</p>
+        <h2 class="card__title">{{ page.school_name }}</h2>
+        <p>{{ page.school_text }}</p>
+      </article>
+    </div>
+
+    <section class="section" aria-labelledby="subjects-title">
+      <h2 id="subjects-title">{{ page.subjects_title }}</h2>
+      <ul class="grid grid--3 plain-list">
+{{ subjects_html }}
+      </ul>
+    </section>

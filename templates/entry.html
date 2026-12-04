@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ names }}</title>
+  <meta name="description" content="{{ descriptions }}">
+  <meta name="theme-color" content="#14213d">
+{{ alternates_html }}
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/entry.js"></script>
+</head>
+<body class="entry">
+  <main id="main" class="entry__box">
+    <span class="brand__mark brand__mark--large" aria-hidden="true">DS</span>
+    <h1 class="entry__title">{{ names }}</h1>
+    <ul class="entry__langs plain-list">
+{{ choices_html }}
+    </ul>
+  </main>
+</body>
+</html>

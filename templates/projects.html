@@ -1,0 +1,21 @@
+    <h1 class="page-title">{{ page.h1 }}</h1>
+
+    <section class="section" aria-labelledby="skills-title">
+      <h2 id="skills-title">{{ page.skills_title }}</h2>
+      <ul class="tags tags--large">
+{{ skills_html }}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="projects-title">
+      <h2 id="projects-title">{{ page.projects_title }}</h2>
+      <article class="card card--project">
+        <h3 class="card__title">{{ shared.project.name }}</h3>
+        <p>{{ page.project_text }}</p>
+        <p class="card__label">{{ page.project_stack_label }}</p>
+        <ul class="tags">
+{{ stack_html }}
+        </ul>
+        <a class="btn btn--primary" href="{{ shared.project.url }}" target="_blank" rel="noopener noreferrer">{{ page.project_link }} <span class="visually-hidden">{{ page.new_tab }}</span><span aria-hidden="true">↗</span></a>
+      </article>
+    </section>

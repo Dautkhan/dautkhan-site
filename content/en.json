@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "code": "en",
+    "short": "ENG",
+    "native": "English"
+  },
+  "site": {
+    "name": "Dautkhan Seitzhapar",
+    "tagline": "3rd-year KBTU student · Aspiring backend developer",
+    "skip": "Skip to content",
+    "menu": "Menu",
+    "nav_label": "Main menu",
+    "lang_label": "Language",
+    "footer": "Built for TSIS #01, Software Engineering course at KBTU.",
+    "footer_privacy": "Privacy"
+  },
+  "nav": {
+    "home": "Home",
+    "education": "Education",
+    "projects": "Projects & skills",
+    "life": "Hobbies & achievements",
+    "contact": "Contact"
+  },
+  "pages": {
+    "home": {
+      "title": "Home",
+      "description": "Dautkhan Seitzhapar — KBTU student and aspiring backend developer. Education, projects, skills and contacts.",
+      "photo_alt": "Portrait of Dautkhan Seitzhapar",
+      "intro": "Hi! I'm Dautkhan Seitzhapar, 19, a third-year student at Kazakh-British Technical University (KBTU) majoring in Computer Engineering and Software. I'm actively learning backend development and build server-side applications in Python and Java.",
+      "btn_projects": "See projects",
+      "btn_contact": "Get in touch",
+      "plans_title": "Future plans",
+      "plans": "My goal is to find a promising job as a backend developer and build a career in IT. To get there, I'm deepening my knowledge of Java and Spring Boot, Python and Docker and practicing on my own projects. I expect to graduate from KBTU in 2028."
+    },
+    "education": {
+      "title": "Education",
+      "description": "Education of Dautkhan Seitzhapar: KBTU, major, school and completed subjects.",
+      "h1": "Education",
+      "university_label": "University",
+      "university_name": "Kazakh-British Technical University (KBTU)",
+      "major": "Major: Computer Engineering and Software",
+      "study": "3rd year · 2024–2028 (expected graduation 2028) · Almaty",
+      "school_label": "School",
+      "school_name": "Dostyq School",
+      "school_text": "Private school — graduated in 2024.",
+      "subjects_title": "Completed subjects",
+      "subjects": [
+        {"name": "Discrete Mathematics", "text": "Logic, sets, relations, combinatorics and graphs: the mathematical foundation of algorithms."},
+        {"name": "Calculus", "text": "Limits, derivatives, integrals and their applications."},
+        {"name": "Programming Principles 1 (PP1)", "text": "First steps in programming: variables, conditions, loops, functions and arrays."},
+        {"name": "Programming Principles 2 (PP2)", "text": "Continuation: programming in Python, object-oriented programming and practical projects."},
+        {"name": "Algorithms and Data Structures", "text": "Sorting and searching, stacks, queues, trees, graphs and complexity analysis."},
+        {"name": "Web Development", "text": "Building web applications: the front end in JavaScript and the back end in Python with Django."}
+      ]
+    },
+    "projects": {
+      "title": "Projects & skills",
+      "description": "Skills of Dautkhan Seitzhapar (Java, Python, FastAPI, Django, Spring Boot, Docker, Git) and his projects.",
+      "h1": "Projects & skills",
+      "skills_title": "Skills",
+      "projects_title": "Projects",
+      "project_text": "A FastAPI-based REST API for tracking personal income and expenses: CRUD operations, a PostgreSQL database, Alembic migrations and JWT authentication.",
+      "project_stack_label": "Technologies",
+      "project_link": "Code on GitHub",
+      "new_tab": "(opens in a new tab)"
+    },
+    "life": {
+      "title": "Hobbies & achievements",
+      "description": "Hobbies, achievements and extracurricular activities of Dautkhan Seitzhapar.",
+      "h1": "Hobbies & achievements",
+      "hobbies_title": "Hobbies",
+      "hobbies": [
+        {"name": "Dombra", "text": "I play the Kazakh national instrument."},
+        {"name": "Guitar", "text": "My second musical instrument."},
+        {"name": "Boxing", "text": "I trained competitively in boxing as a child."}
+      ],
+      "achievements_title": "Achievements",
+      "achievements": [
+        "2nd place, Akbota city mathematics olympiad (school years)."
+      ],
+      "extra_title": "Extracurricular activities",
+      "extra": "I study backend development on my own beyond the curriculum and reinforce it through personal projects."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Contact Dautkhan Seitzhapar: email and GitHub.",
+      "h1": "Contact",
+      "intro": "Want to talk about an internship, a project or studies? Write to me.",
+      "email_label": "Email",
+      "github_label": "GitHub",
+      "form_title": "Write an email",
+      "label_name": "Your name",
+      "label_message": "Message",
+      "button": "Write an email",
+      "hint": "The form opens your email app with a ready message. Nothing is stored on this site.",
+      "error_name": "Enter your name — at least 2 characters.",
+      "error_message": "The message must be at least 10 characters long.",
+      "success": "Opening your email app…",
+      "mail_subject": "Message from the portfolio website",
+      "mail_from": "From",
+      "privacy_title": "Privacy",
+      "privacy": "The site itself uses no cookies, analytics or third-party scripts. The InfinityFree host may set a technical cookie to block bots. Form data is neither sent nor stored: the form only opens your email app with a ready message. Your language choice is saved only in your browser (localStorage)."
+    }
+  },
+  "notfound": {
+    "title": "Page not found",
+    "text": "This page does not exist. Go back to the home page:"
+  },
+  "choose": "Choose a language"
+}

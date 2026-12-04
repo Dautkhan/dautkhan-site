@@ -1,0 +1,20 @@
+    <h1 class="page-title">{{ page.h1 }}</h1>
+
+    <section class="section" aria-labelledby="hobbies-title">
+      <h2 id="hobbies-title">{{ page.hobbies_title }}</h2>
+      <ul class="grid grid--3 plain-list">
+{{ hobbies_html }}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="achievements-title">
+      <h2 id="achievements-title">{{ page.achievements_title }}</h2>
+      <ul class="achievements">
+{{ achievements_html }}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="extra-title">
+      <h2 id="extra-title">{{ page.extra_title }}</h2>
+      <p class="prose">{{ page.extra }}</p>
+    </section>
