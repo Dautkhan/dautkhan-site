@@ -1,0 +1,55 @@
+@startuml components
+' Component diagram: how the site is built and served (NFR-07, design decisions DD-01..DD-03)
+title Personal website: build-time and run-time components
+
+skinparam componentStyle rectangle
+
+package "Repository (GitHub)" {
+  folder "content/" {
+    artifact "kk.json" as KK
+    artifact "ru.json" as RU
+    artifact "en.json" as EN
+  }
+  folder "templates/" {
+    component "base.html\n(header, nav, language switcher, footer)" as BASE
+    component "Page templates\nhome / education / projects / life / contact" as PAGES
+  }
+  folder "assets/" {
+    component "style.css" as CSS
+    component "main.js\n(menu, language memory,\nform validation)" as JS
+    artifact "img/photo.webp, photo.jpg" as IMG
+  }
+  component "build.py\n(Python standard library,\nno dependencies)" as BUILD
+}
+
+package "dist/ (generated release)" {
+  artifact "index.html (language entry)" as ROOT
+  artifact "kk/*.html  ru/*.html  en/*.html\n(15 pages)" as HTML
+  artifact "404.html, .htaccess" as SERVER
+  artifact "assets/" as DASSETS
+}
+
+node "InfinityFree hosting (htdocs/, HTTPS)" as HOST
+actor Visitor
+component "Visitor's email app" as MAIL
+
+KK --> BUILD
+RU --> BUILD
+EN --> BUILD
+BASE --> BUILD
+PAGES --> BUILD
+BUILD --> ROOT
+BUILD --> HTML
+BUILD --> SERVER
+CSS --> DASSETS : copied
+JS --> DASSETS : copied
+IMG --> DASSETS : copied
+
+ROOT ..> HOST : upload (File Manager / FTP)
+HTML ..> HOST
+SERVER ..> HOST
+DASSETS ..> HOST
+
+Visitor --> HOST : HTTPS GET
+Visitor --> MAIL : contact form opens\nmailto: link
+@enduml

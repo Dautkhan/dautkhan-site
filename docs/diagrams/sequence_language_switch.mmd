@@ -1,0 +1,29 @@
+%% Sequence diagram: choosing and switching the language (FR-02, FR-11, AC-02, AC-03)
+sequenceDiagram
+    actor V as Visitor
+    participant B as Browser
+    participant R as Root page (/index.html + lang.js)
+    participant LS as localStorage
+    participant H as InfinityFree (static files)
+
+    V->>B: Opens https://<subdomain>/
+    B->>H: GET /index.html
+    H-->>B: Entry page (links КАЗ / РУС / ENG)
+    B->>R: Runs lang.js
+    R->>LS: Read "lang"
+    alt Language was saved before
+        LS-->>R: "ru"
+    else Nothing saved
+        LS-->>R: null
+        R->>B: Read navigator.languages
+        B-->>R: e.g. ["kk-KZ", "ru"] (fallback: "kk")
+    end
+    R->>B: location.replace("/ru/index.html")
+    B->>H: GET /ru/index.html
+    H-->>B: Russian Home page (lang="ru")
+
+    V->>B: Clicks "ENG" on /ru/projects.html
+    B->>LS: Save "lang" = "en"
+    B->>H: GET /en/projects.html
+    H-->>B: English Projects page (lang="en")
+    B-->>V: Same page, now in English
