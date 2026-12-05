@@ -2,7 +2,7 @@
 
 A three-language (Kazakh, Russian, English), responsive personal portfolio website, built through a documented vibe-coding workflow for the KBTU Software Engineering course (TSIS #01).
 
-- Live site: the public HTTPS URL is recorded in `04_Demo.txt` and in the release notes after deployment.
+- Live site: https://bbd.freedev.app
 - Author: Dautkhan Seitzhapar ([github.com/Dautkhan](https://github.com/Dautkhan))
 - AI tool used: Claude (Anthropic), Claude Opus 5.5, in the Claude app.
 
@@ -44,17 +44,26 @@ Change texts only in `content/*.json`. Keep the same keys in all three files, th
 
 ## Deployment (InfinityFree)
 
-1. Create a free InfinityFree account and a hosting account with a free subdomain (for example `dautkhan.freedev.app`).
-2. In the client area open **SSL Certificates**, issue the free certificate for the subdomain and wait until it is active. The site must open over `https://`.
-3. Run `python build.py`.
-4. Open **File Manager**, go to `htdocs/`, delete the default placeholder file if there is one, and upload **the contents** of `dist/` (including the hidden `.htaccess` file and the `assets/`, `kk/`, `ru/`, `en/` folders).
-5. Open `https://<subdomain>/` and check all three languages, every page, the photo and the contact form on desktop and mobile.
+1. Create a free InfinityFree account and a hosting account with a free subdomain (this site uses `bbd.freedev.app`). If account creation fails with "A DNS error occurred", wait a few minutes and try again.
+2. HTTPS: free InfinityFree subdomains are covered automatically by a system-wide certificate; no custom SSL certificate can or needs to be issued.
+3. Run `python build.py`, then zip the **contents** of `dist/` (including the hidden `.htaccess`).
+4. Open **File Manager**, **enter** `htdocs/` (extraction is only allowed inside it), delete the default `index2.html` and placeholder file, and use **Upload & Unzip** with the zip.
+5. Open `https://bbd.freedev.app/` and check all three languages, every page, the photo and the contact form on desktop and mobile.
 
-`.htaccess` redirects HTTP to HTTPS. If the SSL certificate is not active yet, upload `.htaccess` only after it becomes active, otherwise the site will not open.
+`.htaccess` redirects HTTP to HTTPS, serves the custom 404 page and sets security headers.
 
 ## Requirements and testing
 
-See `docs/01_requirements.md` (FR-01…FR-12, NFR-01…NFR-09, AC-01…AC-12). Test cases and the traceability table are added in iteration 2 (`docs/04_testing.md`).
+See `docs/01_requirements.md` (FR-01…FR-12, NFR-01…NFR-09, AC-01…AC-12) and `docs/04_testing.md` (test cases, results, defects, traceability).
+
+```bash
+python build.py
+python tests/check_static.py                       # 12 checks, standard library only
+python -m http.server 8765 -d dist &               # serve the build
+pip install playwright && python -m playwright install chromium
+npm install axe-core                               # optional, for accessibility rules
+python tests/check_browser.py --axe node_modules/axe-core/axe.min.js   # 12 browser checks
+```
 
 ## License
 

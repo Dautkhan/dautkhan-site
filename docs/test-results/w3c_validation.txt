@@ -1,0 +1,6 @@
+html5validator 0.4.2 (bundled Nu Html Checker), run: html5validator --root dist
+HTML: exit code 0 (0 = 17 HTML files valid)
+
+CSS: html5validator --root dist --skip-non-html --also-check-css --match '*.css'
+"file:/home/claude/dautkhan-site/dist/assets/style.css":39.50-39.54: error: CSS: "text-underline-offset": Property "text-underline-offset" doesn't exist.
+"file:/home/claude/dautkhan-site/dist/assets/style.css":153.23-153.25: error: CSS: "aspect-ratio": Property "aspect-ratio" doesn't exist.

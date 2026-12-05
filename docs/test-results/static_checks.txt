@@ -1,0 +1,14 @@
+PASS  S-01  Translation files have identical keys; a missing key is reported                                               113 keys per language; removed key detected: True
+PASS  S-02  Every page has correct lang, UTF-8, unique title and meta description                                          15 pages checked
+PASS  S-03  Kazakh pages contain Kazakh-specific letters (UTF-8 intact)                                                    letters found: і ғ қ ң ү ұ ә ө
+PASS  S-04  All internal links, anchors and assets resolve                                                                 246 internal references, 0 broken
+PASS  S-05  External links use target=_blank rel=noopener noreferrer                                                       external URLs: https://github.com/Dautkhan, https://github.com/Dautkhan/Finance-Tracker-API
+PASS  S-06  Images have alt text and each page has exactly one h1                                                          OK
+PASS  S-07  No date of birth, student ID, phone or grades in published files                                               0 matches
+PASS  S-08  No secrets or .env files in the repository                                                                     0 matches
+PASS  S-09  Each page < 300 KB in total, photo < 50 KB                                                                     heaviest page 39.3 KB, photo.webp 19.9 KB
+PASS  S-10  .htaccess: HTTPS redirect, custom 404, UTF-8, security headers                                                 all rules present
+PASS  S-11  Required content on every language version (education, 6 subjects, 7 skills, project link, hobbies, olympiad)  all items present in kk, ru, en
+PASS  S-12  Footer privacy link on all 15 pages; statement covers cookies, form data and localStorage                      OK
+
+12/12 static checks passed

@@ -1,0 +1,14 @@
+Lighthouse 13.7.0 - local build served by python http.server; mobile = default throttled mobile, desktop = --preset=desktop
+run                      Perf A11y   BP  SEO  LCP     CLS  TBT
+desktop en/index          100  100  100  100  0.3 s   0    0 ms
+desktop en/projects       100  100  100  100  0.3 s   0    0 ms
+desktop kk/index          100  100  100  100  0.4 s   0    0 ms
+desktop kk/life           100  100  100  100  0.3 s   0    0 ms
+desktop ru/contact        100  100  100  100  0.3 s   0    0 ms
+desktop ru/education      100  100  100  100  0.3 s   0    0 ms
+mobile  en/index          100  100  100  100  0.9 s   0    0 ms
+mobile  en/projects       100  100  100  100  1.0 s   0    0 ms
+mobile  kk/index          100  100  100  100  1.0 s   0    0 ms
+mobile  kk/life           100  100  100  100  1.0 s   0    0 ms
+mobile  ru/contact        100  100  100  100  1.0 s   0    0 ms
+mobile  ru/education      100  100  100  100  1.0 s   0    0 ms

@@ -1,0 +1,14 @@
+PASS  B-01  Menu: every page reaches every other page in 1 click; current item marked                                  75 clicks checked
+PASS  B-02  Language switch opens the same page in the chosen language (lang attr updated)                             45 switches checked
+PASS  B-03  Root URL: browser language (ru/en/kk), fallback to kk, saved choice wins                                   ru-RU→ru, en-US→en, kk-KZ→kk, de-DE→kk; saved 'en' overrides ru-RU: True
+PASS  B-04  No horizontal scroll at 320/375/768/1280/1920 px; body text ≥ 16 px on mobile                              75 page renders checked
+PASS  B-05  Mobile menu collapsed, opens with button, closes with Esc; desktop shows full menu                         collapsed=True, opens=True, Esc closes=True, desktop full menu=True
+PASS  B-06  Contact form: translated errors, focus on first error, short input rejected, valid input → mailto          kk/ru/en OK; e.g. mailto:bbdavi@icloud.com?subject=Портфолио сайтынан хабарлама&body=Сәлем! Тағылымдама тура…
+PASS  B-07  Keyboard: first Tab = visible skip link, Enter jumps to content, every focusable element shows an outline  first focus=skip-link, skip→#main=True, 16 focusable elements, without outline: 0
+PASS  B-08  Without JavaScript: menu visible, language links work, root shows 3 language links                         menu visible=True, switch=True, root links=3
+PASS  B-09  404 page offers home links in kk/ru/en                                                                     links=['/kk/index.html', '/ru/index.html', '/en/index.html']
+PASS  B-10  axe-core WCAG 2.1 A/AA + best-practice rules on all pages (375 and 1280 px)                                32 page scans, 0 violations
+PASS  B-12  Home first screen (1280×800): photo, name, tagline, Projects and Contact buttons visible                   kk, ru, en OK
+PASS  B-11  No JavaScript errors in the console on any visited page                                                    0 errors
+
+12/12 browser checks passed
