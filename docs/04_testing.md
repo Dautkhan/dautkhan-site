@@ -10,7 +10,7 @@
 | Level | Tool | What it covers | How to run |
 |-------|------|----------------|-----------|
 | Build checks | `build.py` | Translation keys identical in kk/ru/en; unknown placeholders; "TODO"/"lorem ipsum" in output | `python build.py` |
-| Static checks (12) | `tests/check_static.py` (Python standard library) | lang/title/meta, Kazakh letters, internal links and anchors, external link safety, alt text and headings, privacy scan, secrets scan, page weight, `.htaccess`, required content, privacy statement | `python tests/check_static.py` |
+| Static checks (13) | `tests/check_static.py` (Python standard library) | lang/title/meta, Kazakh letters, internal links and anchors, external link safety, alt text and headings, privacy scan, secrets scan, page weight, `.htaccess`, required content, privacy statement, junk files and asset versions (S-13, added after code review) | `python tests/check_static.py` |
 | Browser checks (12) | `tests/check_browser.py` (Playwright 1.63, Chromium 158) + axe-core 4.14.1 | navigation, language switching, root redirect, 5 screen widths, mobile menu, contact form, keyboard, no-JS fallback, 404 page, WCAG 2.1 A/AA rules, console errors, first screen | `python tests/check_browser.py --axe node_modules/axe-core/axe.min.js` |
 | Audits | Lighthouse 13.7.0, html5validator 0.4.2 (Nu Html Checker) | performance, accessibility, best practices, SEO; HTML and CSS validity | see `docs/test-results/` |
 | Manual | Safari (macOS), phones, another person | real devices, live hosting, HTTPS, usability | sections 5 and 6 |
@@ -68,9 +68,9 @@ Rejected findings:
 ## 4. Automated results (final run)
 
 - `build.py`: OK, 15 language pages + `index.html` + `404.html` + `.htaccess`.
-- Static checks: **12/12 PASS** (`docs/test-results/static_checks.txt`). Heaviest page 38.8 KB, photo 19.9 KB, 246 internal references, 0 broken.
-- Browser checks: **12/12 PASS** (`docs/test-results/browser_checks.txt`). 75 navigation clicks, 45 language switches, 75 responsive renders, 32 axe scans with 0 violations, 0 console errors.
-- Lighthouse (6 pages × mobile/desktop): Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 0.9–1.0 s mobile, 0.3–0.4 s desktop; CLS 0; TBT 0 ms (`docs/test-results/lighthouse.txt`).
+- Static checks: **13/13 PASS** (`docs/test-results/static_checks.txt`, re-run after the code review fixes). Heaviest page 38.8 KB, photo 19.9 KB, 246 internal references, 0 broken.
+- Browser checks: **12/12 PASS** (`docs/test-results/browser_checks.txt`, re-run after the code review fixes; B-06 now also checks the R-02 and R-03 changes). 75 navigation clicks, 45 language switches, 75 responsive renders, 32 axe scans with 0 violations, 0 console errors.
+- Lighthouse (6 pages × mobile/desktop): Performance 100, Accessibility 100, Best Practices 100, SEO 100; LCP 0.9–1.1 s mobile, 0.3 s desktop; CLS 0; TBT 0–20 ms (`docs/test-results/lighthouse.txt`).
 - Nu Html Checker: 17 HTML files, 0 errors (`docs/test-results/w3c_validation.txt`).
 
 Limits of the automated tests: only Chromium could be installed in the test environment (Firefox and WebKit downloads were blocked), so other browsers are covered by the manual checks below. Lighthouse ran on a local server; the live host adds its own latency.

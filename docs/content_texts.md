@@ -146,7 +146,7 @@ Form:
 | hint | Форма пошта қолданбаңызды дайын хатпен ашады. Деректер сайтта сақталмайды. | Форма откроет ваше почтовое приложение с готовым письмом. Данные на сайте не сохраняются. | The form opens your email app with a ready message. Nothing is stored on this site. |
 | error.name | Атыңызды енгізіңіз — кемінде 2 таңба. | Введите имя — не менее 2 символов. | Enter your name — at least 2 characters. |
 | error.message | Хабарлама кемінде 10 таңбадан тұруы керек. | Сообщение должно быть не короче 10 символов. | The message must be at least 10 characters long. |
-| success | Пошта қолданбасы ашылуда… | Открываем почтовое приложение… | Opening your email app… |
+| success | Пошта қолданбасы ашылуда… Егер ештеңе ашылмаса, {email} мекенжайына жазыңыз. | Открываем почтовое приложение… Если ничего не открылось, напишите на {email}. | Opening your email app… If nothing opens, write to {email}. |
 | mail.subject | Портфолио сайтынан хабарлама | Сообщение с сайта-портфолио | Message from the portfolio website |
 
 Privacy statement (heading: Құпиялылық / Конфиденциальность / Privacy):

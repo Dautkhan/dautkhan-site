@@ -73,7 +73,8 @@
       '?subject=' + encodeURIComponent(form.getAttribute('data-subject')) +
       '&body=' + encodeURIComponent(body);
 
-    status.textContent = form.getAttribute('data-success');
+    // Fallback text names the address, in case no email app is set up (review R-03)
+    status.textContent = form.getAttribute('data-success').replace('{email}', form.getAttribute('data-email'));
     window.location.href = url;
   });
 })();

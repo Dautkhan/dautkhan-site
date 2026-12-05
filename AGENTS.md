@@ -17,9 +17,10 @@ Read before changing anything:
 ```
 content/        kk.json, ru.json, en.json: ALL visible texts (same keys in every file)
 templates/      base.html + one template per page (no hard-coded texts)
-assets/         style.css, main.js, img/
+assets/         style.css, early.js (JS flag), main.js (menu, language memory, form), entry.js (root redirect), img/
 build.py        generates dist/ from content + templates (Python 3.10+, standard library only)
 dist/           generated release, uploaded to InfinityFree htdocs/ (do not edit by hand)
+tests/          check_static.py (stdlib) and check_browser.py (Playwright + axe-core)
 docs/           requirements, privacy, design, diagrams, tests, AI evidence
 ```
 
@@ -28,6 +29,9 @@ docs/           requirements, privacy, design, diagrams, tests, AI evidence
 ```bash
 python build.py                       # build the site into dist/ and check translation keys
 python -m http.server 8000 -d dist    # preview at http://localhost:8000
+python tests/check_static.py          # 13 static checks
+python -m http.server 8765 -d dist &  # then:
+python tests/check_browser.py --axe node_modules/axe-core/axe.min.js   # 12 browser checks
 ```
 
 ## Conventions
@@ -52,5 +56,6 @@ python -m http.server 8000 -d dist    # preview at http://localhost:8000
 ## Definition of done for a change
 
 1. `python build.py` runs without errors or missing-key warnings.
-2. The related acceptance criteria in `docs/01_requirements.md` still pass.
-3. Pages checked at 375 px and 1280 px wide, in all three languages.
+2. `tests/check_static.py` and `tests/check_browser.py` pass completely.
+3. The related acceptance criteria in `docs/01_requirements.md` still pass.
+4. Pages checked at 375 px and 1280 px wide, in all three languages.

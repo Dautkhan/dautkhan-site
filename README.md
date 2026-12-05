@@ -58,7 +58,7 @@ See `docs/01_requirements.md` (FR-01…FR-12, NFR-01…NFR-09, AC-01…AC-12) an
 
 ```bash
 python build.py
-python tests/check_static.py                       # 12 checks, standard library only
+python tests/check_static.py                       # 13 checks, standard library only
 python -m http.server 8765 -d dist &               # serve the build
 pip install playwright && python -m playwright install chromium
 npm install axe-core                               # optional, for accessibility rules

@@ -94,7 +94,7 @@
       "hint": "The form opens your email app with a ready message. Nothing is stored on this site.",
       "error_name": "Enter your name — at least 2 characters.",
       "error_message": "The message must be at least 10 characters long.",
-      "success": "Opening your email app…",
+      "success": "Opening your email app… If nothing opens, write to {email}.",
       "mail_subject": "Message from the portfolio website",
       "mail_from": "From",
       "privacy_title": "Privacy",

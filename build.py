@@ -10,6 +10,7 @@ key is missing (NFR-08) or a placeholder is left in the output (AGENTS.md).
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -239,9 +240,34 @@ def build_404(data: dict[str, dict]) -> None:
     (DIST / "404.html").write_text(render(read_template("404.html"), context, "404.html"), encoding="utf-8")
 
 
+JUNK_FILES = (".DS_Store", "Thumbs.db", "desktop.ini", "*.psd", "*.tmp")   # review R-06
+ASSET_REF = re.compile(r'((?:href|src|srcset)="[^"]*assets/[^"?#]+\.(?:css|js|svg|webp|jpg))"')
+
+
 def copy_static() -> None:
-    shutil.copytree(ASSETS, DIST / "assets")
+    shutil.copytree(ASSETS, DIST / "assets", ignore=shutil.ignore_patterns(*JUNK_FILES))
     shutil.copyfile(TEMPLATES / "htaccess.txt", DIST / ".htaccess")
+
+
+def add_asset_versions() -> int:
+    """Append ?v=<content hash> to every asset URL (review R-01).
+
+    Browsers cache CSS/JS for 7 days (.htaccess). A new hash after each change
+    makes them download the new file immediately instead of using a stale copy.
+    """
+    def version(match: re.Match) -> str:
+        attr_and_url = match.group(1)
+        name = attr_and_url.split("assets/", 1)[1]
+        digest = hashlib.sha256((DIST / "assets" / name).read_bytes()).hexdigest()[:8]
+        return f'{attr_and_url}?v={digest}"'
+
+    count = 0
+    for page in DIST.rglob("*.html"):
+        text = page.read_text(encoding="utf-8")
+        new_text, n = ASSET_REF.subn(version, text)
+        page.write_text(new_text, encoding="utf-8")
+        count += n
+    return count
 
 
 def check_output() -> None:
@@ -269,12 +295,14 @@ def main() -> int:
         build_entry_page(data, shared)
         build_404(data)
         copy_static()
+        versioned = add_asset_versions()
         check_output()
     except (BuildError, json.JSONDecodeError, OSError) as error:
         print(f"BUILD FAILED: {error}", file=sys.stderr)
         return 1
 
-    print(f"OK: {pages} language pages + index.html + 404.html + .htaccess -> {DIST.relative_to(ROOT)}/")
+    print(f"OK: {pages} language pages + index.html + 404.html + .htaccess -> {DIST.relative_to(ROOT)}/"
+          f" ({versioned} asset links versioned)")
     return 0
 
 

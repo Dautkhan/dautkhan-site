@@ -170,7 +170,7 @@ def main() -> int:
                 bad.append(f"{p.relative_to(DIST)} -> #{frag} missing")
         for url in pp.assets:
             count += 1
-            target = resolve(p, url)
+            target = resolve(p, url.split("?", 1)[0])
             if target is not None and not target.exists(): bad.append(f"{p.relative_to(DIST)} asset {url}")
     nf = parsed[DIST / "404.html"]
     for url, _ in nf.links:
@@ -230,7 +230,7 @@ def main() -> int:
         pp = parsed[p]
         total = p.stat().st_size
         for url in set(pp.assets):
-            t = resolve(p, url)
+            t = resolve(p, url.split("?", 1)[0])
             if t and t.exists() and t.suffix != ".jpg":   # browsers load WebP; JPEG is the fallback
                 total += t.stat().st_size
         biggest = max(biggest, total)
@@ -241,10 +241,10 @@ def main() -> int:
 
     # S-10 .htaccess rules
     ht = (DIST / ".htaccess").read_text(encoding="utf-8")
-    need = ["ErrorDocument 404 /404.html", "RewriteCond %{HTTP:X-Forwarded-Proto} !https",
+    need = ["ErrorDocument 404 /404.html", "RewriteCond %{HTTP:X-Forwarded-Proto} !https", "Strict-Transport-Security",
             "AddDefaultCharset UTF-8", "X-Content-Type-Options", "Content-Security-Policy"]
     miss = [n for n in need if n not in ht]
-    record("S-10", ".htaccess: HTTPS redirect, custom 404, UTF-8, security headers", not miss,
+    record("S-10", ".htaccess: HTTPS redirect, HSTS, custom 404, UTF-8, security headers", not miss,
            "missing: " + ", ".join(miss) if miss else "all rules present")
 
     # S-11 required content present in every language (AC-04, AC-05, AC-11)
@@ -275,6 +275,16 @@ def main() -> int:
             problems.append(f"{lang} privacy text incomplete")
     record("S-12", "Footer privacy link on all 15 pages; statement covers cookies, form data and localStorage",
            not problems, "; ".join(problems) or "OK")
+
+    # S-13 no junk files published; every asset link carries a content-hash version (review R-01, R-06)
+    junk = [str(f.relative_to(DIST)) for f in DIST.rglob("*") if f.is_file()
+            and (f.name in build.JUNK_FILES or f.suffix in (".psd", ".tmp"))]
+    unversioned = []
+    for p in pages:
+        for m in re.finditer(r'(?:href|src|srcset)="([^"]*assets/[^"]+)"', p.read_text(encoding="utf-8")):
+            if "?v=" not in m.group(1): unversioned.append(f"{p.relative_to(DIST)}: {m.group(1)}")
+    record("S-13", "No .DS_Store/Thumbs.db in dist; all asset links versioned (?v=hash)", not junk and not unversioned,
+           "; ".join(junk + unversioned[:3]) or "OK")
 
     width = max(len(r[1]) for r in results)
     failed = 0

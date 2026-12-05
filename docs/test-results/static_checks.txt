@@ -6,9 +6,10 @@ PASS  S-05  External links use target=_blank rel=noopener noreferrer            
 PASS  S-06  Images have alt text and each page has exactly one h1                                                     OK
 PASS  S-07  No date of birth, student ID, phone or grades in published files                                          0 matches
 PASS  S-08  No secrets or .env files in the repository                                                                0 matches
-PASS  S-09  Each page < 300 KB in total, photo < 50 KB                                                                heaviest page 39.2 KB, photo.webp 19.9 KB
-PASS  S-10  .htaccess: HTTPS redirect, custom 404, UTF-8, security headers                                            all rules present
+PASS  S-09  Each page < 300 KB in total, photo < 50 KB                                                                heaviest page 39.4 KB, photo.webp 19.9 KB
+PASS  S-10  .htaccess: HTTPS redirect, HSTS, custom 404, UTF-8, security headers                                      all rules present
 PASS  S-11  Required content on every language version (education, 6 subjects, 7 skills, project, hobbies, olympiad)  all items present in kk, ru, en
 PASS  S-12  Footer privacy link on all 15 pages; statement covers cookies, form data and localStorage                 OK
+PASS  S-13  No .DS_Store/Thumbs.db in dist; all asset links versioned (?v=hash)                                       OK
 
-12/12 static checks passed
+13/13 static checks passed

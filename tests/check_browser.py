@@ -15,11 +15,14 @@ rules (axe-core, NFR-03).
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from pathlib import Path
 from urllib.parse import unquote
 
 from playwright.sync_api import sync_playwright
 
+EMAIL = json.loads((Path(__file__).resolve().parent.parent / "content" / "shared.json").read_text(encoding="utf-8"))["email"]
 LANGS = ["kk", "ru", "en"]
 PAGES = ["index", "education", "projects", "life", "contact"]
 WIDTHS = [320, 375, 768, 1280, 1920]
@@ -181,8 +184,12 @@ def main() -> int:
                 mailto = mailto or unquote(captured[0])
             if not page.is_hidden("#cf-name-error"):
                 bad.append(f"{lang}: error still shown for valid name")
+            if EMAIL not in page.inner_text(".form__status"):   # review R-03 fallback
+                bad.append(f"{lang}: status has no fallback address")
+            if page.get_attribute("#cf-message", "maxlength") != "300":   # review R-02
+                bad.append(f"{lang}: message maxlength is not 300")
             ctx.close()
-        ok_mail = bool(mailto) and mailto.startswith("mailto:bbdavi@icloud.com?subject=") and "Айгерим" in mailto
+        ok_mail = bool(mailto) and mailto.startswith(f"mailto:{EMAIL}?subject=") and "Айгерим" in mailto
         record("B-06", "Contact form: translated errors, focus on first error, short input rejected, valid input → mailto",
                not bad and ok_mail, "; ".join(bad) or f"kk/ru/en OK; e.g. {mailto[:90]}…")
 
