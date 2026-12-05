@@ -4,7 +4,8 @@ A three-language (Kazakh, Russian, English), responsive personal portfolio websi
 
 - Live site: https://bbd.freedev.app
 - Author: Dautkhan Seitzhapar ([github.com/Dautkhan](https://github.com/Dautkhan))
-- AI tool used: Claude (Anthropic), Claude Opus 5.5, in the Claude app.
+- Vibe coding platform: Claude app (Anthropic), model Claude Opus 5.5. Prompts and responses: `03_AI_Evidence.pdf` (submitted separately).
+- Release: tag `v1.0` (05.12.2026). Code review record: `docs/05_code_review.md`.
 
 ## Features
 

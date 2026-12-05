@@ -161,8 +161,8 @@ No individual teacher supervision checkpoints were held for this project. Each c
 
 | Checkpoint | Date | Feedback received | What changed |
 |-----------|------|-------------------|--------------|
-| #01 Requirements approval | | | |
-| #02 Design approval | | | |
-| #03 Prototype review | | | |
-| #04 Quality review | | | |
-| #05 Launch review | | | |
+| #01 Requirements approval (self-review) | 05.12.2026 00:43 | Scope, public/private content and stories checked against the brief; the PP2 and Web Development descriptions were too general; the English major name did not match the official one | Course descriptions made specific (Python; JavaScript + Django); major translated as "Computer Engineering and Software"; Finance Tracker stack confirmed (FastAPI, JWT done); contact email fixed |
+| #02 Design approval (self-review) | 05.12.2026 00:43 | Sitemap, wireframes, UML and the multilingual plan reviewed; risk: InfinityFree restricts PHP mail | Contact form designed as a client-side `mailto:` form (DD-02) |
+| #03 Prototype review (self-review) | 05.12.2026 01:19 | v0.1 deployed and opened over HTTPS in all three languages; hosting limitations found: DNS error on account creation, automatic SSL for free subdomains, Upload & Unzip only inside `htdocs` | README deployment steps corrected; launch evidence saved in `docs/evidence/` |
+| #04 Quality review (self-review) | 05.12.2026 11:10 | Executed tests found defects D-01…D-06; traceability table completed | D-01…D-05 fixed; D-06 resolved by removing the link to the private repository (FR-06, AC-05 updated) |
+| #05 Launch review (self-review) | 05.12.2026 17:45 | Agentic code review R-01…R-08; manual live checks and user test done | R-01, R-02 (corrected), R-03, R-05, R-06, R-07 applied; R-04, R-08 rejected; release v1.0 tagged |

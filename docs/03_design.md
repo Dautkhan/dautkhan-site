@@ -128,7 +128,7 @@ The site is a static website generated from data. There is no server-side code a
 Diagram sources (editable):
 
 - `docs/diagrams/sequence_language_switch.mmd`: sequence diagram (Mermaid)
-- `docs/diagrams/components.puml`: component diagram (PlantUML)
+- `docs/diagrams/components.mmd`: component diagram (Mermaid)
 
 ## 4. Page and component structure
 

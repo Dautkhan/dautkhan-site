@@ -2,14 +2,14 @@
 sequenceDiagram
     actor V as Visitor
     participant B as Browser
-    participant R as Root page (/index.html + lang.js)
+    participant R as Root page (/index.html + entry.js)
     participant LS as localStorage
     participant H as InfinityFree (static files)
 
     V->>B: Opens https://<subdomain>/
     B->>H: GET /index.html
-    H-->>B: Entry page (links КАЗ / РУС / ENG)
-    B->>R: Runs lang.js
+    H-->>B: Entry page (links ҚАЗ / РУС / ENG)
+    B->>R: Runs entry.js
     R->>LS: Read "lang"
     alt Language was saved before
         LS-->>R: "ru"
