@@ -42,7 +42,7 @@ Type: A = automated, M = manual. "v0.1" is the first run on the AI-generated ver
 | TC-17 | SEO / metadata | Lighthouse SEO on 6 pages | SEO ≥ 90, hreflang valid | A: Lighthouse | 90–91, **D-01** hreflang | 100 |
 | TC-18 | Browser compatibility | Open the site in Safari (macOS), Safari (iPhone), Chrome (desktop/Android) | Same layout and behaviour; Kazakh letters render | M (Chromium automated in all A tests) | Safari macOS PASS (evidence 05–07) | see §5 |
 | TC-19 | Deployed site | Open https://bbd.freedev.app, all pages, HTTPS, Kazakh text | Site loads over HTTPS; language redirect; Kazakh letters correct | M | PASS (evidence 05, 06, 07) | re-check after v1.0 upload, §5 |
-| TC-20 | User test | Another person completes 4 tasks on their own phone | All tasks completed without help; problems recorded | M | — | see §6 |
+| TC-20 | User test | Another person completes 4 tasks on their own phone | All tasks completed without help; problems recorded | M | — | PASS (§6) |
 
 ## 3. Defects found and fixed
 
@@ -103,7 +103,9 @@ Tasks:
 
 | Participant (role, no full name needed) | Device / browser | Task 1 | Task 2 | Task 3 | Task 4 | Comments | Change made |
 |----------------------------------------|------------------|--------|--------|--------|--------|----------|-------------|
-| | | | | | | | |
+| Younger brother (not an IT student) | his phone | Done | Done | Done (project card; the code link had been removed by then, see D-06) | Done | "Everything works"; no problems reported | None needed |
+
+Result: TC-20 PASS (05.12.2026, reported by the author).
 
 ## 7. Requirements traceability
 
