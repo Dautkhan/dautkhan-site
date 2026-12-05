@@ -20,7 +20,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 8rem; /* preventive: keeps #anchors and focused fields below the sticky header */
+}
 
 body {
   margin: 0;
@@ -208,8 +212,8 @@ main:focus { outline: none; }
 }
 .field textarea { resize: vertical; min-height: 8rem; }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border: 2px solid #b42318; }
-.field__error { color: #b42318; font-size: .9rem; font-weight: 600; margin: 0; }
-.form__hint { color: var(--muted); font-size: .9rem; margin: 0; }
+.field__error { color: #b42318; font-size: 1rem; font-weight: 600; margin: 0; }
+.form__hint { color: var(--muted); font-size: 1rem; margin: 0; }
 .form__status { margin: 0; font-weight: 600; color: var(--accent); min-height: 1.5em; }
 .form .btn { justify-self: start; }
 
@@ -230,7 +234,7 @@ main:focus { outline: none; }
 .entry__langs { display: grid; gap: .75rem; }
 .entry__langs .btn { width: 100%; }
 .entry__langs small { display: block; font-weight: 400; color: var(--muted); }
-.entry__code { font-size: 4rem; font-weight: 800; color: var(--gold); margin: 0; line-height: 1; }
+.entry__code { font-size: 4rem; font-weight: 800; color: #8a6a00; /* 4.9:1, was gold 2.3:1 (D-04) */ margin: 0; line-height: 1; }
 .entry__block { margin-top: 1.5rem; }
 .entry__block h1 { font-size: 1.3rem; margin-bottom: .3em; }
 

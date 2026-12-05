@@ -1,12 +1,27 @@
 {
+  "base_url": "https://bbd.freedev.app",
   "email": "bbdavi@icloud.com",
   "github_url": "https://github.com/Dautkhan",
   "github_label": "github.com/Dautkhan",
   "year": "2026",
-  "skills": ["Java", "Python", "FastAPI", "Django", "Spring Boot", "Docker", "Git"],
+  "skills": [
+    "Java",
+    "Python",
+    "FastAPI",
+    "Django",
+    "Spring Boot",
+    "Docker",
+    "Git"
+  ],
   "project": {
     "name": "Finance Tracker API",
     "url": "https://github.com/Dautkhan/Finance-Tracker-API",
-    "stack": ["Python", "FastAPI", "PostgreSQL", "Alembic", "JWT"]
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Alembic",
+      "JWT"
+    ]
   }
 }

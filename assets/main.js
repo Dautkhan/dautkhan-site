@@ -47,9 +47,12 @@
     return ok;
   }
 
+  // Re-check a field while the visitor types, but only after it was marked
+  // invalid. Errors therefore disappear before the visitor reaches the
+  // button, so the button never jumps away from the pointer (defect D-02).
   for (var j = 0; j < fields.length; j++) {
-    fields[j].addEventListener('blur', function () {
-      if (this.value !== '') { check(this); }
+    fields[j].addEventListener('input', function () {
+      if (this.getAttribute('aria-invalid') === 'true') { check(this); }
     });
   }
 

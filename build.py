@@ -137,13 +137,16 @@ def lang_html(data: dict[str, dict], current_lang: str, page: str) -> str:
     return "\n".join(links)
 
 
-def alternates_html(prefix: str, page: str) -> str:
-    lines = [
-        f'  <link rel="alternate" hreflang="{lang}" href="{prefix}{lang}/{FILE_NAMES[page]}">'
-        for lang in LANGS
+def alternates_html(base_url: str, page: str, lang: str | None = None) -> str:
+    """Canonical + hreflang links. Search engines require absolute URLs (Lighthouse 'hreflang' audit)."""
+    lines = []
+    if lang:
+        lines.append(f'  <link rel="canonical" href="{base_url}/{lang}/{FILE_NAMES[page]}">')
+    lines += [
+        f'  <link rel="alternate" hreflang="{l}" href="{base_url}/{l}/{FILE_NAMES[page]}">'
+        for l in LANGS
     ]
-    root = "../" if prefix else ""
-    lines.append(f'  <link rel="alternate" hreflang="x-default" href="{root}index.html">')
+    lines.append(f'  <link rel="alternate" hreflang="x-default" href="{base_url}/">')
     return "\n".join(lines)
 
 
@@ -194,7 +197,7 @@ def build_language_pages(data: dict[str, dict], shared: dict) -> int:
                 content_html=content,
                 nav_html=nav_html(lang_data, page),
                 lang_html=lang_html(data, lang, page),
-                alternates_html=alternates_html("../", page),
+                alternates_html=alternates_html(shared["base_url"], page, lang),
             )
             html_text = render(base, context, f"{lang}/base.html")
             (out_dir / FILE_NAMES[page]).write_text(html_text, encoding="utf-8")
@@ -202,7 +205,7 @@ def build_language_pages(data: dict[str, dict], shared: dict) -> int:
     return count
 
 
-def build_entry_page(data: dict[str, dict]) -> None:
+def build_entry_page(data: dict[str, dict], shared: dict) -> None:
     choices = []
     for lang in LANGS:
         d = data[lang]
@@ -213,7 +216,7 @@ def build_entry_page(data: dict[str, dict]) -> None:
     context = {
         "names": " · ".join(dict.fromkeys(data[l]["site"]["name"] for l in LANGS)),
         "descriptions": " / ".join(data[l]["pages"]["home"]["description"] for l in ("kk", "en")),
-        "alternates_html": alternates_html("", "home"),
+        "alternates_html": alternates_html(shared["base_url"], "home"),
         "choices_html": "\n".join(choices),
     }
     (DIST / "index.html").write_text(render(read_template("entry.html"), context, "index.html"), encoding="utf-8")
@@ -263,7 +266,7 @@ def main() -> int:
         DIST.mkdir()
 
         pages = build_language_pages(data, shared)
-        build_entry_page(data)
+        build_entry_page(data, shared)
         build_404(data)
         copy_static()
         check_output()
