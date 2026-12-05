@@ -83,12 +83,12 @@ Limits of the automated tests: only Chromium could be installed in the test envi
 | M-02 | Kazakh home page renders all letters | Safari, macOS | ә ғ қ ң ө ұ ү і correct | PASS (v0.1) | `evidence/07_live_kk_home.png` |
 | M-03 | Russian home page, photo loaded | Safari, macOS | Photo, text, menu visible | PASS (v0.1) | `evidence/05_live_ru_home.png` |
 | M-04 | `http://bbd.freedev.app` redirects to `https://` | any | Address changes to https | | |
-| M-05 | `https://bbd.freedev.app/abc` shows the custom 404 page | any | Page with 3 home links | | |
+| M-05 | `https://bbd.freedev.app/abc` shows the custom 404 page | Safari, macOS | Page with 3 home links | PASS (05.12.2026). Note: the "404" was still the old light gold, because Safari served the cached `style.css` from v0.1 (the `.htaccess` caches CSS for 7 days). Recorded as review finding: no cache-busting | `evidence/10_live_404_page.png` |
 | M-06 | All 5 pages × 3 languages open; switcher keeps the page | Safari, macOS | 15 pages OK | PASS (v0.2, 05.12.2026) | `evidence/09_live_en_education_safari.png`, `evidence/08_htdocs_v0.2_upload.png` |
 | M-07 | iPhone: menu button, language switch, no horizontal scroll | Safari, iOS | Works, readable | | |
 | M-08 | Contact form on the phone opens the Mail app with the letter | Safari, iOS | Mail opens with subject and text | | |
 | M-09 | Desktop Chrome or Android Chrome: one full pass | Chrome | Same as Safari | | |
-| M-10 | GitHub profile link on the Contact page opens in a new tab | any | github.com/Dautkhan opens | | |
+| M-10 | GitHub profile link on the Contact page opens in a new tab | Safari, macOS | github.com/Dautkhan opens | PASS (05.12.2026) | `evidence/11_live_github_profile_link.png` |
 
 ## 6. User test with another person
 
