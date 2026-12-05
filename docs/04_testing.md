@@ -27,7 +27,7 @@ Type: A = automated, M = manual. "v0.1" is the first run on the AI-generated ver
 | TC-02 | Language switching | On each page click ҚАЗ / РУС / ENG | The same page opens in the chosen language; `<html lang>` changes | A: B-02 (45 switches) | PASS | PASS |
 | TC-03 | Language memory | Open `/` with browser language ru, en, kk, de; choose ENG, reopen `/` | ru→/ru/, en→/en/, kk→/kk/, other→/kk/; saved choice wins | A: B-03 | PASS | PASS |
 | TC-04 | Translations | Compare keys of kk/ru/en; check titles, meta, Kazakh letters | 113 keys in each file; unique translated titles; ә ғ қ ң ө ұ ү і present | A: S-01, S-02, S-03 + M: read every page | PASS | PASS |
-| TC-05 | Required content | Check education, subjects, skills, project link, hobbies, olympiad in every language | All items present on kk, ru and en pages | A: S-11, B-12 | (added in it. 2) | PASS |
+| TC-05 | Required content | Check education, subjects, skills, project card, hobbies, olympiad in every language | All items present on kk, ru and en pages | A: S-11, B-12 | (added in it. 2) | PASS |
 | TC-06 | Responsive layout | Render all 15 pages at 320, 375, 768, 1280, 1920 px | No horizontal scroll; body text ≥ 16 px on mobile | A: B-04 (75 renders) | FAIL (test selector) | PASS after D-05 |
 | TC-07 | Mobile menu | At 375 px open and close the menu; at 1280 px look at the header | Collapsed → opens with button → Esc closes; desktop shows full menu | A: B-05 | PASS | PASS |
 | TC-08 | Links | Check every internal link, anchor and asset; check external links | 0 broken internal references; external links open in a new tab with `rel="noopener noreferrer"` and are reachable | A: S-04, S-05 + reachability check | **FAIL: D-06** | PASS (link removed) |
