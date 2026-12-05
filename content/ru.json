@@ -61,7 +61,6 @@
       "projects_title": "Проекты",
       "project_text": "REST API на FastAPI для учёта личных доходов и расходов. CRUD-операции, база данных PostgreSQL, миграции через Alembic и аутентификация на JWT.",
       "project_stack_label": "Технологии",
-      "project_link": "Код на GitHub",
       "new_tab": "(откроется в новой вкладке)"
     },
     "life": {

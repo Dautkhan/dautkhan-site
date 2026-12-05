@@ -30,7 +30,7 @@ Type: A = automated, M = manual. "v0.1" is the first run on the AI-generated ver
 | TC-05 | Required content | Check education, subjects, skills, project link, hobbies, olympiad in every language | All items present on kk, ru and en pages | A: S-11, B-12 | (added in it. 2) | PASS |
 | TC-06 | Responsive layout | Render all 15 pages at 320, 375, 768, 1280, 1920 px | No horizontal scroll; body text ≥ 16 px on mobile | A: B-04 (75 renders) | FAIL (test selector) | PASS after D-05 |
 | TC-07 | Mobile menu | At 375 px open and close the menu; at 1280 px look at the header | Collapsed → opens with button → Esc closes; desktop shows full menu | A: B-05 | PASS | PASS |
-| TC-08 | Links | Check every internal link, anchor and asset; check external links | 0 broken internal references; external links open in a new tab with `rel="noopener noreferrer"` and are reachable | A: S-04, S-05 + reachability check | PASS (internal) | **FAIL: D-06 open** |
+| TC-08 | Links | Check every internal link, anchor and asset; check external links | 0 broken internal references; external links open in a new tab with `rel="noopener noreferrer"` and are reachable | A: S-04, S-05 + reachability check | **FAIL: D-06** | PASS (link removed) |
 | TC-09 | Contact form | Submit empty, too short, then valid input in kk/ru/en | Translated errors, focus on the first error, short input rejected, valid input opens a `mailto:` letter with subject and body | A: B-06 | **FAIL: D-02** | PASS |
 | TC-10 | Keyboard access | Press Tab from the top; Enter on skip link; Tab through the contact page | First Tab = visible "skip to content"; Enter jumps to `#main`; all 16 focusable elements show an outline | A: B-07, S-06 | FAIL (test script) | PASS |
 | TC-11 | Accessibility rules | axe-core WCAG 2.1 A/AA + best-practice on 16 pages at 375 and 1280 px; Lighthouse | 0 violations; Lighthouse Accessibility ≥ 90 | A: B-10, Lighthouse | FAIL (test timing) | PASS after D-04 (0 violations, Lighthouse 100) |
@@ -53,7 +53,7 @@ Type: A = automated, M = manual. "v0.1" is the first run on the AI-generated ver
 | D-03 | Nu Html Checker (TC-16) | `fetchpriority` attribute on the home photo reported as not allowed (3 errors, one per language) | Low | Attribute removed; LCP unchanged (1.0 s mobile) | 0 HTML errors |
 | D-04 | axe-core B-10 (TC-11) | "404" heading in gold `#c9a227` on `#fbfaf7` had contrast 2.3:1 (needs ≥ 3:1 for large text) | Medium | Colour changed to `#8a6a00` (4.9:1) | 0 axe violations on 32 scans |
 | D-05 | Browser test B-04 (TC-06) | Form hint and error messages were 14.4 px, below the 16 px rule of AC-08 | Low | `.form__hint` and `.field__error` set to 1 rem (16 px) | B-04 PASS |
-| D-06 | Reachability check (TC-08) | The "Code on GitHub" link points to `github.com/Dautkhan/Finance-Tracker-API`, but the repository is not publicly accessible (Git asks for credentials), so visitors get a 404 | **High** (dead link in the portfolio) | **Open, owner action:** check the repository for `.env`/keys, then make it public, or remove the link | pending |
+| D-06 | Reachability check (TC-08) | The "Code on GitHub" link points to `github.com/Dautkhan/Finance-Tracker-API`, but the repository is not publicly accessible (Git asks for credentials), so visitors get a 404 | **High** (dead link in the portfolio) | Owner decision: the repository stays private and the link is removed from the Projects page in all languages; FR-06 and AC-05 updated | S-04, S-05, S-11 PASS; no link to the private repository in `dist/` |
 
 Problems in the test scripts themselves (not product defects), corrected and recorded honestly:
 
@@ -88,7 +88,7 @@ Limits of the automated tests: only Chromium could be installed in the test envi
 | M-07 | iPhone: menu button, language switch, no horizontal scroll | Safari, iOS | Works, readable | | |
 | M-08 | Contact form on the phone opens the Mail app with the letter | Safari, iOS | Mail opens with subject and text | | |
 | M-09 | Desktop Chrome or Android Chrome: one full pass | Chrome | Same as Safari | | |
-| M-10 | GitHub links open in a new tab and load (after D-06 is fixed) | any | Both repositories open | | |
+| M-10 | GitHub profile link on the Contact page opens in a new tab | any | github.com/Dautkhan opens | | |
 
 ## 6. User test with another person
 
@@ -113,7 +113,7 @@ Tasks:
 | AC-02 ENG→ҚАЗ on Projects opens Kazakh Projects, `lang="kk"` | FR-02, NFR-08 | TC-02, TC-04 | B-02, S-01, S-02, S-03 | PASS |
 | AC-03 Saved language used by the root URL | FR-11 | TC-03 | B-03 | PASS |
 | AC-04 Education page: KBTU, major, year, Dostyq School 2024, subjects without grades | FR-03, FR-04, NFR-04 | TC-05, TC-15 | S-11, S-07 | PASS |
-| AC-05 Projects page: 7 skills, Finance Tracker card, GitHub link opens in new tab | FR-05, FR-06, NFR-05 | TC-05, TC-08 | S-11, S-05 | **PARTIAL**: content and new-tab behaviour pass; link target not public (D-06) |
+| AC-05 Projects page: 7 skills, Finance Tracker card with description and stack (updated after D-06) | FR-05, FR-06 | TC-05, TC-08 | S-11, S-05 | PASS |
 | AC-06 Empty/short form shows translated errors, nothing sent | FR-09 | TC-09 | B-06 | PASS (after D-02) |
 | AC-07 Valid form opens the email app with subject and message, nothing stored | FR-09, NFR-04 | TC-09, TC-15 | B-06, S-12 + M-08 | PASS (automated); M-08 on phone pending |
 | AC-08 375 px: collapsed menu, no horizontal scroll, text ≥ 16 px | FR-08, NFR-01 | TC-06, TC-07 | B-04, B-05 + M-07 | PASS (after D-05); M-07 pending |
@@ -134,4 +134,4 @@ NFR coverage: NFR-01 → TC-06; NFR-02 → TC-01; NFR-03 → TC-10, TC-11; NFR-0
 | Contact form stores nothing; input only goes into the visitor's own `mailto:` link, URL-encoded | B-06 |
 | No secrets or `.env` in the repository | S-08: 0 matches |
 | Private data not published | S-07: 0 matches for date of birth, student ID, phone, grades |
-| Linked repositories checked for secrets before being made public | Owner action for D-06 |
+| No private repository linked from the site | D-06 resolved by removing the link |

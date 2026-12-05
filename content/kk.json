@@ -61,7 +61,6 @@
       "projects_title": "Жобалар",
       "project_text": "FastAPI негізінде жасалған, жеке кірістер мен шығыстарды есепке алуға арналған REST API. CRUD операциялары, PostgreSQL дерекқоры, Alembic арқылы миграциялар және JWT аутентификациясы.",
       "project_stack_label": "Технологиялар",
-      "project_link": "GitHub-тағы код",
       "new_tab": "(жаңа бетте ашылады)"
     },
     "life": {

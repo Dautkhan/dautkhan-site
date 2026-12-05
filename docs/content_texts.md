@@ -92,7 +92,6 @@ Project: Finance Tracker API
 - RU: REST API на FastAPI для учёта личных доходов и расходов. CRUD-операции, база данных PostgreSQL, миграции через Alembic и аутентификация на JWT.
 - EN: A FastAPI-based REST API for tracking personal income and expenses: CRUD operations, a PostgreSQL database, Alembic migrations and JWT authentication.
 - Stack tags: Python · FastAPI · PostgreSQL · Alembic · JWT
-- Link: https://github.com/Dautkhan/Finance-Tracker-API — button: GitHub-тағы код / Код на GitHub / Code on GitHub
 
 ## 4. Hobbies & achievements
 

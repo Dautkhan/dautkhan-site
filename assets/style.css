@@ -186,7 +186,6 @@ main:focus { outline: none; }
 }
 .card__title { font-size: 1.15rem; margin-bottom: .45em; }
 .card--project { max-width: 720px; }
-.card--project .btn { margin-top: 1.25rem; }
 
 /* Tags (skills, stack) */
 .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }

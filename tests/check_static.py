@@ -257,11 +257,11 @@ def main() -> int:
         life = (DIST / lang / "life.html").read_text(encoding="utf-8")
         need = [(edu, "Dostyq School"), (edu, "2024"), (edu, build.html.escape(d["education"]["university_name"]))]
         need += [(edu, build.html.escape(s["name"])) for s in d["education"]["subjects"]]
-        need += [(prj, s) for s in shared["skills"]] + [(prj, shared["project"]["url"])]
+        need += [(prj, s) for s in shared["skills"]] + [(prj, shared["project"]["name"])]
         need += [(life, build.html.escape(h["name"])) for h in d["life"]["hobbies"]]
         need += [(life, build.html.escape(a)) for a in d["life"]["achievements"]]
         missing += [f"{lang}: {text[:30]}" for page, text in need if text not in page]
-    record("S-11", "Required content on every language version (education, 6 subjects, 7 skills, project link, hobbies, olympiad)",
+    record("S-11", "Required content on every language version (education, 6 subjects, 7 skills, project, hobbies, olympiad)",
            not missing, "; ".join(missing) or "all items present in kk, ru, en")
 
     # S-12 privacy statement reachable from every page (AC-10)

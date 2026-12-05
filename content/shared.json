@@ -15,7 +15,6 @@
   ],
   "project": {
     "name": "Finance Tracker API",
-    "url": "https://github.com/Dautkhan/Finance-Tracker-API",
     "stack": [
       "Python",
       "FastAPI",

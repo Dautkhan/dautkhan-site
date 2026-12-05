@@ -65,7 +65,7 @@ In scope:
 | FR-03 | The Education page shows KBTU, the major, the current year of study and the previous school (Dostyq School, 2024). | Must |
 | FR-04 | The Education page lists completed subjects, each with an accurate short description and no grades. | Must |
 | FR-05 | The Projects page lists technical skills: Java, Python, FastAPI, Django, Spring Boot, Docker, Git. | Must |
-| FR-06 | The Projects page shows the Finance Tracker API project (FastAPI) with a description, the technology stack and a link to its public GitHub repository. | Must |
+| FR-06 | The Projects page shows the Finance Tracker API project (FastAPI) with a description and the technology stack. (The link to its repository was removed in iteration 2, see D-06 in `04_testing.md`.) | Must |
 | FR-07 | The Hobbies & Achievements page shows hobbies (dombra, guitar, boxing), achievements (2nd place, Akbota city mathematics olympiad) and extracurricular activities. | Must |
 | FR-08 | Every page has the same navigation menu, and the current page is highlighted. On small screens the menu collapses into a menu button. | Must |
 | FR-09 | The Contact page has links to GitHub and email and a contact form (name, message) with validation messages in the current language. A valid form opens the visitor's email app with a pre-filled message. | Must |
@@ -104,7 +104,7 @@ US-03. As a teacher, I want to see the author's education, so that I can check t
 
 US-04. As a recruiter, I want to see skills and a real project, so that I can judge the author's experience.
 
-- AC-05. Given I open the Projects page, then I see all 7 skills and the Finance Tracker API card; when I click the GitHub link, the repository opens in a new tab.
+- AC-05. Given I open the Projects page, then I see all 7 skills and the Finance Tracker API card with its description and technology stack. (Changed in iteration 2: the repository link was removed, see D-06.)
 
 US-05. As a visitor, I want to write to the author without him exposing a phone number, so that contact is easy and safe.
 

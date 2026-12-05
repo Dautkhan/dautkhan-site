@@ -61,7 +61,6 @@
       "projects_title": "Projects",
       "project_text": "A FastAPI-based REST API for tracking personal income and expenses: CRUD operations, a PostgreSQL database, Alembic migrations and JWT authentication.",
       "project_stack_label": "Technologies",
-      "project_link": "Code on GitHub",
       "new_tab": "(opens in a new tab)"
     },
     "life": {

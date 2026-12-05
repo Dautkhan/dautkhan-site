@@ -16,7 +16,7 @@ KK / RU / EN: ✔ = the text exists in that language.
 | CI-06 | Previous school: Dostyq School, graduated 2024 | Education | ✔ | ✔ | ✔ | Author | Author |
 | CI-07 | Completed subjects with descriptions (6 subjects) | Education | ✔ | ✔ | ✔ | Author's list; descriptions written with AI and checked by the author | Author |
 | CI-08 | Skills list (7 items) | Projects | ✔ | ✔ | ✔ | Author | Author |
-| CI-09 | Finance Tracker API description and GitHub link | Projects | ✔ | ✔ | ✔ | Author's own public repository | Author |
+| CI-09 | Finance Tracker API description and technology stack (no repository link, see D-06) | Projects | ✔ | ✔ | ✔ | Author's own project | Author |
 | CI-10 | Hobbies: dombra, guitar, boxing | Hobbies | ✔ | ✔ | ✔ | Author | Author |
 | CI-11 | Achievement: 2nd place, Akbota city mathematics olympiad | Hobbies | ✔ | ✔ | ✔ | Author | Author |
 | CI-12 | Extracurricular: self-study of backend development through personal projects | Hobbies | ✔ | ✔ | ✔ | Author | Author |
@@ -47,14 +47,14 @@ Note on cookies: the site itself sets no cookies. InfinityFree may set a technic
 | School name and graduation year | Public | Required content; widely known private school, no class or teacher details |
 | Hobbies, achievements | Public | Required content |
 | Email address (bbdavi@icloud.com) | Public | Chosen by me as the contact channel; it reveals no other personal data |
-| GitHub profile | Public | Professional link; the linked repository is checked for secrets before publishing |
+| GitHub profile | Public | Professional link to github.com/Dautkhan; no private repository is linked |
 | Hosting, GitHub and email passwords | Private | Never written to the repository or the submission |
 
 ## 3. Privacy and ethical risk assessment
 
 | Risk | Where it can happen | Mitigation |
 |------|---------------------|-----------|
-| Oversharing | The photo, the contact page, the linked GitHub repository | Classification table above; the Finance Tracker repository is checked for `.env` files, passwords and keys before it is linked; phone and address are never written anywhere in the project |
+| Oversharing | The photo, the contact page, the linked GitHub repository | Classification table above; the private Finance Tracker repository is not linked at all; phone and address are never written anywhere in the project |
 | Copyright | Photos, icons, fonts, code taken from the internet | Only my own photo; a text monogram instead of icons; system fonts; no copied code. Any reused component would be listed with its license in README.md |
 | False claims | AI-generated text may exaggerate ("professional boxer", "expert in Docker") | Every sentence is checked against the facts I gave; skills are listed without levels; "boxing" is described as childhood training, not a professional career |
 | Bias in generated text | AI can make texts stereotyped or overly promotional, or translate Kazakh poorly | I review every text in all three languages; translations are adjusted manually; the tone is neutral and factual |
